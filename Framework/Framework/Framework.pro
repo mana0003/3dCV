@@ -29,6 +29,7 @@ HEADERS += ./glwidget.h \
     Axes.h \
     Cube.h \
     Hexahedron.h \
+    PerspectiveCamera.h \
     Plane.h \
     RenderCamera.h \
     SceneManager.h \
@@ -43,6 +44,7 @@ SOURCES += ./glwidget.cpp \
     Axes.cpp \
     Cube.cpp \
     Hexahedron.cpp \
+    PerspectiveCamera.cpp \
     Plane.cpp \
     RenderCamera.cpp \
     SceneManager.cpp \

@@ -30,6 +30,9 @@
 #include "Axes.h"
 #include "Plane.h"
 #include "PointCloud.h"
+#include "Cube.h"
+#include "Hexahedron.h"
+#include "PerspectiveCamera.h"
 
 using namespace std;
 using namespace Qt;
@@ -52,17 +55,38 @@ GLWidget::GLWidget(QWidget* parent) : QOpenGLWidget(parent), pointSize(5)
     //       Add here your own new 3d scene objects, e.g. cubes, hexahedra, etc.,
     //       analog to line 50 above and the respective Axes-class
     //
+    sceneManager.push_back(new Axes(E0, QMatrix4x4()));   // world coordinate system
+    sceneManager.push_back(new Plane(E0 + 4*E3, -E3));    // reference plane
 
+    // Own scene objects: a Cube and a Hexahedron
+    Cube*       cube = new Cube(E0, 1);                    // unit cube at origin
+    Hexahedron* hexa = new Hexahedron(                     // box at (2,0,0), size 1×1.5×1
+        QVector4D(2.0f, 0.0f, 0.0f, 1.0f),
+        1.0f, 1.5f, 1.0f);
+
+    sceneManager.push_back(cube);
+    sceneManager.push_back(hexa);
     // TODO: Assignement 1, Part 2
     //       Add here your own new scene object that represents a perspective camera.
     //       Its draw-method should draw all relevant camera parameters, e.g. image plane, view axes, etc.
     //
+    const QVector3D camPos  (-4.0f, 3.0f, 4.0f);
+    const QVector3D lookAt  ( 1.0f, 0.5f, 0.0f);   // roughly at cube/hexa centre
+    const QVector3D viewDir = (lookAt - camPos).normalized();
+    const QVector3D upDir   ( 0.0f, 1.0f, 0.0f);
 
+    PerspectiveCamera* pcam = new PerspectiveCamera(
+        camPos, viewDir, upDir,
+        /*focalLen=*/3.0f,
+        /*imgW=*/4.0f, /*imgH=*/3.0f);
     // TODO: Assignement 1, Part 3
     //       Add to your perspective camera methods to project the other scene objects onto its image plane
     //       and to draw the projected objects. These methods have to be invoked in Scene.cpp/Scene::draw.
     //
+    pcam->addSceneObject(cube);
+    pcam->addSceneObject(hexa);
 
+    sceneManager.push_back(pcam);
     // TODO: Assignement 2, Part 1 - 3
     //       Add here your own new scene object that represents a stereo camera pair.
     //       - Part 1: Its draw-method should draw all relevant parameters of both cameras, e.g. image planes, view axes, etc.
