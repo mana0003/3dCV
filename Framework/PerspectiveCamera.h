@@ -1,7 +1,6 @@
 #pragma once
 //
 // PerspectiveCamera – Assignment 1, Parts 2 & 3
-// (c) Student, 2026
 //
 // General perspective camera model, lecture §2.2 (slides 63-65):
 //
@@ -53,11 +52,6 @@ public:
 
     void affineMap(const QMatrix4x4& M) override;
 
-    // -----------------------------------------------------------------------
-    // Register scene objects that shall be projected.
-    // Ownership stays with SceneManager – we only borrow raw pointers.
-    // -----------------------------------------------------------------------
-    void addSceneObject(const SceneObject* obj);
 
     // -----------------------------------------------------------------------
     // Project one 3-D world point to 2-D image coordinates.
@@ -65,9 +59,17 @@ public:
     // -----------------------------------------------------------------------
     bool projectPoint(const QVector3D& P, QVector2D& imgPt) const;
 
+    /// Convert 2-D image coords (u,v) to a 3-D point ON the image plane.
+    QVector3D imagePlanePt(float u, float v) const;
+
     // Getters
     QVector3D N()  const { return m_N; }
     float     f()  const { return m_f; }
+    QVector3D getCamX()          const { return m_camX; }
+    QVector3D getCamY()          const { return m_camY; }
+    QVector3D getOpticalAxis()   const { return m_opticalAxis; }
+    float     getImageWidth()    const { return m_imgW; }
+    float     getImageHeight()   const { return m_imgH; }
 
 private:
     // Extrinsic ---------------------------------------------------------------
@@ -83,14 +85,6 @@ private:
     float m_imgW;            ///< image-plane width  (visualisation)
     float m_imgH;            ///< image-plane height (visualisation)
 
-    // Registered scene objects ------------------------------------------------
-    std::vector<const SceneObject*> m_objects;
-
-    // Helpers -----------------------------------------------------------------
-
-    /// Convert 2-D image coords (u,v) to a 3-D point ON the image plane.
-    QVector3D imagePlanePt(float u, float v) const;
-
     /// Fill the four corners of the image plane (world coords).
     void imagePlaneCorners(QVector3D& tl, QVector3D& tr,
                            QVector3D& bl, QVector3D& br) const;
@@ -98,6 +92,4 @@ private:
     /// Draw image plane, axes, frustum lines, principal point.
     void drawBody(const RenderCamera& renderer) const;
 
-    /// Project all registered scene objects and draw on image plane.
-    void drawProjections(const RenderCamera& renderer) const;
 };

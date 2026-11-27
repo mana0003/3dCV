@@ -43,7 +43,8 @@ HEADERS += ./glwidget.h \
     PerspectiveCamera.h \
     StereoCamera.h \
     KDTree.h \
-    OctTree.h
+    OctTree.h \
+    PCA.h
 
 SOURCES += ./glwidget.cpp \
      ./mainwindow.cpp \
@@ -61,6 +62,7 @@ SOURCES += ./glwidget.cpp \
     PerspectiveCamera.cpp \
     StereoCamera.cpp \
     KDTree.cpp \
-    OctTree.cpp
+    OctTree.cpp \
+    PCA.cpp
 
 FORMS += ./mainwindow.ui

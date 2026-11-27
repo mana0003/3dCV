@@ -8,6 +8,7 @@
 #include "PerspectiveCamera.h"
 #include "Hexahedron.h"
 #include "StereoCamera.h"
+#include "PCA.h"
 using enum SceneObjectType;
 
 
@@ -104,6 +105,10 @@ void SceneManager::draw(const RenderCamera& renderer, const QColor& color) const
         // Abgabe 3: Oct-Tree zeichnen — die eigentliche Farbwahl passiert in OctTree::drawNode()
         case ST_OCT_TREE:
             obj->draw(renderer, COLOR_SCENE, 2.0f);   // COLOR_SCENE wird intern ignoriert
+            break;
+        // Abgabe 5: PCA-Achsen zeichnen (Farben werden intern in PCA::draw gewählt)
+        case ST_PCA:
+            obj->draw(renderer, QColor(), 4.0f);
             break;
         case ST_PERSPECTIVE_CAMERA: {
             // TODO: Assignement 1, Part 3

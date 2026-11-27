@@ -169,9 +169,9 @@ void RenderCamera::renderPoint(const QVector4D& p,
 }
 
 void RenderCamera::renderLine (const QVector3D& a,
-                               const QVector3D& b,
-                               const QColor& color,
-                               float lineWidth) const
+                              const QVector3D& b,
+                              const QColor& color,
+                              float lineWidth) const
 {
     glLineWidth(fmaxf(1.0f,lineWidth));
     glBegin(GL_LINES);
@@ -182,9 +182,9 @@ void RenderCamera::renderLine (const QVector3D& a,
 }
 
 void RenderCamera::renderLine (const QVector4D& a,
-                               const QVector4D& b,
-                               const QColor& color,
-                               float lineWidth) const
+                              const QVector4D& b,
+                              const QColor& color,
+                              float lineWidth) const
 {
     renderLine(QVector3D(a[0],a[1],a[2]),QVector3D(b[0],b[1],b[2]),color,lineWidth);
 }
@@ -206,8 +206,8 @@ void RenderCamera::renderPlane(const QVector3D& a,
 }
 
 void RenderCamera::renderPCL  (const QVector<QVector4D>& pcl,
-                               const QColor& color,
-                               float pointSize) const
+                             const QColor& color,
+                             float pointSize) const
 {
     glPointSize(fmaxf(1.0f,pointSize));
     glBegin(GL_POINTS);
@@ -215,4 +215,3 @@ void RenderCamera::renderPCL  (const QVector<QVector4D>& pcl,
     for (const auto & p: pcl) glVertex3f(renderMatrix ^ p);
     glEnd();
 }
-

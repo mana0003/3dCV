@@ -36,6 +36,7 @@
 #include "StereoCamera.h"
 #include "KDTree.h"
 #include "OctTree.h"
+#include "PCA.h"
 
 using namespace std;
 using namespace Qt;
@@ -245,6 +246,20 @@ void GLWidget::keyPressEvent(QKeyEvent * event)
         for (auto s: sceneManager) if (s->getType()==SceneObjectType::ST_POINT_CLOUD) s->affineMap(A);
         break;
     }
+        // Abgabe 5, Part 2: PCA-Alignment — press 'A' to align all clouds to the first one
+    case Key_A: {
+        if (pcaObjects.size() >= 2) {
+            const PCA* reference = pcaObjects[0];
+            for (size_t i = 1; i < pcaObjects.size(); ++i) {
+                pcaObjects[i]->alignTo(*pointClouds[i], *reference);
+                pcaObjects[i]->compute(*pointClouds[i]);   // recompute PCA after alignment
+            }
+            cout << "PCA alignment done (" << pcaObjects.size()-1 << " cloud(s) aligned)." << endl;
+        } else {
+            cout << "PCA alignment: need at least 2 point clouds loaded." << endl;
+        }
+        break;
+    }
         // quit application
     case Key_Q:
     case Key_Escape: QApplication::instance()->quit(); break;
@@ -313,6 +328,13 @@ void GLWidget::openFileDialog()
          pointCloud->loadPLY(filePath);
          pointCloud->setPointSize(unsigned(pointSize));
          sceneManager.push_back(pointCloud);
+
+         // Abgabe 5, Part 1: PCA aus der geladenen Punktwolke berechnen und visualisieren
+         PCA* pca = new PCA;
+         pca->compute(*pointCloud);
+         sceneManager.push_back(pca);
+         pcaObjects.push_back(pca);
+         pointClouds.push_back(pointCloud);
 
          // Abgabe 3, Part 2: KD-Tree aus der geladenen Punktwolke aufbauen
          KDTree* kdTree = new KDTree;          // neues KDTree-Objekt auf dem Heap anlegen

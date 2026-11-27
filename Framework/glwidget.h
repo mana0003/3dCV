@@ -13,6 +13,7 @@
 #include "SceneManager.h"
 #include "KDTree.h"    // Abgabe 3: KDTree-Klasse, Zeiger werden als Member gespeichert
 #include "OctTree.h"   // Abgabe 3: OctTree-Klasse, Zeiger werden als Member gespeichert
+#include "PCA.h"       // Abgabe 5: PCA-Klasse
 
 class GLWidget : public QOpenGLWidget
 {
@@ -62,8 +63,12 @@ private:
 
     // Abgabe 3: Zeiger auf alle erzeugten KD- und Oct-Bäume (je einer pro geladener Punktwolke)
     // Werden gebraucht, um setVisible() beim Klick auf die Radio-Buttons aufzurufen
-    std::vector<KDTree*>  kdTrees;    // alle KD-Bäume in der Szene
-    std::vector<OctTree*> octTrees;   // alle Oct-Bäume in der Szene
+    std::vector<KDTree*>   kdTrees;    // alle KD-Bäume in der Szene
+    std::vector<OctTree*>  octTrees;   // alle Oct-Bäume in der Szene
+
+    // Abgabe 5: Zeiger auf alle PCA-Objekte und zugehörige PointClouds
+    std::vector<PCA*>         pcaObjects;   // je eine PCA pro geladener Punktwolke
+    std::vector<PointCloud*>  pointClouds;  // Zeiger auf die geladenen Punktwolken
 };
 
 

@@ -28,12 +28,19 @@ enum class SceneObjectType {ST_NONE                     [[maybe_unused]],   //
                             ST_PERSPECTIVE_CAMERA       [[maybe_unused]],   // perspective camera
                             ST_STEREO_CAMERA            [[maybe_unused]],   // stereo cameras
                             ST_POINT_CLOUD              [[maybe_unused]],   // point cloud
+                            ST_KD_TREE                  [[maybe_unused]],   // Abgabe 3: KD-Tree-Partition
+                            ST_OCT_TREE                 [[maybe_unused]],   // Abgabe 3: Oct-Tree-Partition
+                            ST_PCA                      [[maybe_unused]],   // Abgabe 5: PCA axes
                             ST_MaxSceneType             [[maybe_unused]]};
 
 class SceneObject
 {
 protected:
     SceneObjectType type;
+
+    // Abgabe 3: Sichtbarkeits-Flag — erlaubt es, ein Objekt aus der Szene aus-/einzublenden
+    // ohne es aus dem SceneManager zu entfernen (wird von den Radio-Buttons gesteuert)
+    bool visible = true;
 
 public:
     SceneObject(                      ): type(SceneObjectType::ST_NONE) {}
@@ -44,5 +51,7 @@ public:
     virtual void affineMap(const QMatrix4x4&                        )       = 0;
     virtual void draw     (const RenderCamera&, const QColor&, float) const = 0;
 
-    SceneObjectType getType() const { return type; }
+    SceneObjectType getType()    const { return type;    }
+    bool            isVisible()  const { return visible; }   // Abgabe 3: Sichtbarkeit abfragen
+    void            setVisible(bool v) { visible = v;    }   // Abgabe 3: Sichtbarkeit setzen
 };
