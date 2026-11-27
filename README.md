@@ -1,7 +1,5 @@
 # 3D Computer Vision Framework
 
-![Point cloud rendering](Framework/banner_2_pointcloud.png)
-
 A C++/Qt/OpenGL framework built in the **3D Computer Vision** course at HTWG Konstanz.
 All core algorithms are implemented from scratch on top of Eigen.
 
